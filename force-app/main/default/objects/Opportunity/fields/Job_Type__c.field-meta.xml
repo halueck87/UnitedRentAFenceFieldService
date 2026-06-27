@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Job_Type__c</fullName>
+    <externalId>false</externalId>
+    <label>Job Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Residential: New Construction</fullName>
+                <default>false</default>
+                <label>Residential: New Construction</label>
+            </value>
+            <value>
+                <fullName>Residential: Remodel</fullName>
+                <default>false</default>
+                <label>Residential: Remodel</label>
+            </value>
+            <value>
+                <fullName>Commercial: New Construction</fullName>
+                <default>false</default>
+                <label>Commercial: New Construction</label>
+            </value>
+            <value>
+                <fullName>Commercial: Remodel</fullName>
+                <default>false</default>
+                <label>Commercial: Remodel</label>
+            </value>
+            <value>
+                <fullName>Mixed Use: New Construction</fullName>
+                <default>false</default>
+                <label>Mixed Use: New Construction</label>
+            </value>
+            <value>
+                <fullName>Mixed Use: Remodel</fullName>
+                <default>false</default>
+                <label>Mixed Use: Remodel</label>
+            </value>
+            <value>
+                <fullName>Special Event/ Crowd Control</fullName>
+                <default>false</default>
+                <label>Special Event/ Crowd Control</label>
+            </value>
+            <value>
+                <fullName>Remediation, Fire or Other Emergency</fullName>
+                <default>false</default>
+                <label>Remediation, Fire or Other Emergency</label>
+            </value>
+            <value>
+                <fullName>Animal Enclosure</fullName>
+                <default>false</default>
+                <label>Animal Enclosure</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

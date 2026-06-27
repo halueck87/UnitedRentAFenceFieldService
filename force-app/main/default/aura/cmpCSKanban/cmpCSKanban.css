@@ -1,0 +1,14 @@
+/*.THIS { height: 100%; background-color: rgb(255, 255, 255); }*/
+.THIS { height: 100%; }
+.THIS .scroller { height: 100%; background-color: rgb(255, 255, 255); }
+.THIS .whitebg { background-color: rgb(255, 255, 255); }
+.THIS .graybg { background-color: rgb(243, 242, 242); }
+.THIS .card_green { background-color: rgb(142, 207, 136); }
+.THIS .card_orange { background-color: rgb(214, 190, 110); }
+.THIS .card_blue { background-color: rgb(130, 204, 233); } 
+.THIS .card_white { background-color: rgb(255, 255, 255); } 
+.THIS .slds-title { border-bottom-color: #000000; border-bottom-width: thin; border-bottom-style: solid; }
+.THIS .woNumber { color: #000000; text-decoration-line: none; font-weight: bold; }
+.THIS .wocol { vertical-align: top; }
+.THIS .emptySpace { width: 15rem; background-color:#fff; }
+.THIS .bold-border { margin-right: 10px; }

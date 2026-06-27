@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Standard</fullName>
+    <active>true</active>
+    <businessProcess>Standard</businessProcess>
+    <label>Standard</label>
+    <picklistValues>
+        <picklist>Accessible_to_Trucks__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Sure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Clear_of_Bushes_Trees_Debris__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Core_Drilling__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Drop_Off_Pickup_Only__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ForecastCategoryName</picklist>
+        <values>
+            <fullName>Best Case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Omitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pipeline</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Ground_Shape__c</picklist>
+        <values>
+            <fullName>Flat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hilly</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Ground_Type__c</picklist>
+        <values>
+            <fullName>Asphalt</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Concrete</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dirt</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Grass</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gravel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Hand_Carry_Over_150ft__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Is_this_quotation_for_a_bid_project__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Job_Type__c</picklist>
+        <values>
+            <fullName>Animal Enclosure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commercial%3A New Construction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commercial%3A Remodel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mixed Use%3A New Construction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mixed Use%3A Remodel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Remediation%2C Fire or Other Emergency</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Residential%3A New Construction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Residential%3A Remodel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Special Event%2F Crowd Control</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>LeadSource</picklist>
+        <values>
+            <fullName>Advertisement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Google</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jobsite</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Social Media</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yahoo</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Loss_Reason__c</picklist>
+        <values>
+            <fullName>Lost to Competitor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Budget %2F Lost Funding</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Decision %2F Non-Responsive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Price</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Lost_Reason__c</picklist>
+        <values>
+            <fullName>Bid Not Awarded</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lost to Competitor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Longer Needed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-responsive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Prevailing_Wages__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Rental_Period__c</picklist>
+        <values>
+            <fullName>Less Than One Month</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Less Than One Week</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Over 24 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Special Event</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 1 Month</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 1 day</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 10 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 11 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 12 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 13 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 14 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 15 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 16 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 17 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 18 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 19 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 2 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 2 Weeks</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 2 days</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 20 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 21 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 22 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 23 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 24 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 3 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 3 Weeks</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 3 days</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 4 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 4 days</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 5 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 5 days</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 6 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 6 days</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 7 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 8 Months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Up to 9 Months</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Existing Business</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Business</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

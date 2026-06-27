@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BusinessProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Post-Sale</fullName>
+    <description>Process once a sale is closed, won.</description>
+    <isActive>true</isActive>
+    <values>
+        <fullName>Closed%3A Proposal Accepted</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Complete Pick-Up %28Paid%29</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Complete Pick-Up %28Unpaid%29</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Delivery Complete</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Delivery Partially Complete</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Delivery Scheduled</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Extension Approved</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Invoice Complete</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Partial Pick-Up</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Service Call Complete</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Service Call Scheduled</fullName>
+        <default>false</default>
+    </values>
+</BusinessProcess>

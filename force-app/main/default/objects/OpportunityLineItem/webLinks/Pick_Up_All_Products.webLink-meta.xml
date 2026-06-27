@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pick_Up_All_Products</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Pick Up All Products</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/33.0/connection.js&quot;)}
+{!REQUIRESCRIPT(&quot;/soap/ajax/33.0/apex.js&quot;)} 
+
+var currOpp = new sforce.SObject(&quot;Opportunity&quot;);
+currOpp.Id = &quot;{!Opportunity.Id}&quot;;
+currOpp.Hidden_Update_OLineItems__c = true;
+
+sforce.connection.update([currOpp]);
+window.location.reload();</url>
+</WebLink>

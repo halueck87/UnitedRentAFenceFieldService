@@ -1,0 +1,29 @@
+.THIS { height: 100%; background-color: rgb(255, 255, 255); }
+
+/*Kanban Styles*/
+.THIS .mainWrap { height:100%; }
+.THIS .slds-grid { height:100%; }
+.THIS .scroller { height: 100%; background-color: rgb(255, 255, 255); }
+.THIS .whitebg { background-color: rgb(255, 255, 255); }
+
+/*Sorting Styles (Lane, Cards)*/
+.THIS .emptySpace { width: 15rem; background-color:#fff; } 
+.THIS .unscheduled-emptySpace { width: 46rem; background-color:#fff; } 
+
+.THIS .slds-lane { min-height: 15rem; height:100%; width: 100%; margin: 0; padding: 0; } 
+
+.THIS .slds-item { float: left; width: 15rem; padding: 1px; }
+.THIS .slds-tile { width: 15rem; margin: 0; padding: 0; float: left; }
+
+.THIS .moving { height: 100%; background-color: #ffffff; border-style: dashed; border-color: rgb(126, 126, 126); border-width: thin; }
+.THIS .slds-item-placeholder { width: 15rem; min-height: 10rem; background-color: #ffffff; border-style: dashed; border-color: rgb(126, 126, 126); border-width: thin; }
+
+/*Card Styles*/
+.THIS .card_green { background-color: rgb(142, 207, 136); }
+.THIS .card_orange { background-color: rgb(214, 190, 110); }
+.THIS .card_blue { background-color: rgb(130, 204, 233); } 
+.THIS .card_white { background-color: rgb(255, 255, 255); } 
+.THIS .slds-title { border-bottom-color: #000000; border-bottom-width: thin; border-bottom-style: solid; text-align: center; }
+.THIS .woNumber { color: #000000; text-decoration-line: none; font-weight: bold; }
+.THIS .truckName { color: #000000; text-decoration-line: none; font-weight: bold; }
+.THIS .product-link { color: #000000; font-weight: bold; }

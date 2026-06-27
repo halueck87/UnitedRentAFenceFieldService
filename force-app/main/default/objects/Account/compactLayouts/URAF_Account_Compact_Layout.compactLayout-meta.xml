@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>URAF_Account_Compact_Layout</fullName>
+    <fields>Name</fields>
+    <fields>Primary_Contact2__c</fields>
+    <fields>Phone</fields>
+    <fields>BillingAddress</fields>
+    <fields>Terms__c</fields>
+    <fields>Website</fields>
+    <fields>OwnerId</fields>
+    <label>URAF Account Compact Layout</label>
+</CompactLayout>

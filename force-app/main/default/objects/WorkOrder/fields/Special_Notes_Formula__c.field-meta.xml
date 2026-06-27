@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Special_Notes_Formula__c</fullName>
+    <description>At-a-glance reference whether this WO is prevailing wages, special event, and/or has delivery notes.</description>
+    <externalId>false</externalId>
+    <formula>(IF(Prevailing_Wages__c,&quot;PW &quot;,&quot;&quot;)) + (IF(Special_Event__c,&quot;SE &quot;,&quot;&quot;)) + (IF(Delivery_Notes__c != &quot;&quot;,&quot;Notes: &quot; + LEFT(Delivery_Notes__c,50),&quot;&quot;))</formula>
+    <inlineHelpText>At-a-glance reference whether this WO is prevailing wages, special event, and/or has delivery notes.</inlineHelpText>
+    <label>Special Notes</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

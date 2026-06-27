@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Work_Order</fullName>
+    <active>true</active>
+    <label>Work Order</label>
+    <picklistValues>
+        <picklist>Priority</picklist>
+        <values>
+            <fullName>Critical</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>High</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Low</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Medium</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Service_Resource__c</picklist>
+        <values>
+            <fullName>Truck 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Truck 10</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Truck 11</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Truck 12</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Truck 2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Truck 3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Truck 4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Truck 5</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Truck 6</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Truck 7</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Truck 8</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Truck 9</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unscheduled</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status</picklist>
+        <values>
+            <fullName>Canceled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cannot Complete</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>On Hold</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Work_Order_Sub_Type__c</picklist>
+        <values>
+            <fullName>Full Pick-Up</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partial Pick-Up</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Work_Order_Type__c</picklist>
+        <values>
+            <fullName>Delivery %2F Install</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pick Up</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Call</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

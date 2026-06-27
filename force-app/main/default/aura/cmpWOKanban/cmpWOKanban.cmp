@@ -1,0 +1,120 @@
+<aura:component controller="WOKanbanController" implements="lightning:isUrlAddressable,force:appHostable,flexipage:availableForAllPageTypes" access="global">
+	<!--Scripts-->
+    <ltng:require scripts="/resource/FSL__jQuery,/resource/FSL__jqueryUI" afterScriptsLoaded="{!c.doInit}"/>
+        
+    <!--Internal Attributes-->
+    <aura:attribute name="columns" type="List"/>
+    <aura:attribute name="rows" type="List"/>
+    <aura:attribute name="products" type="List"/>
+    <aura:attribute name="scriptsLoaded" type="Boolean" default="false"/>
+    <aura:attribute name="sortableApplied" type="Boolean" default="false"/>
+    <aura:attribute name="tomorrow" type="Date" default=""/>
+    <aura:attribute name="title" type="String" default=""/>
+    <aura:attribute name="refresh" type="Boolean" default="false"/>
+    
+    <!--Handlers-->
+    <aura:handler name="render" value="{!this}" action="{!c.applySortable}"/>    
+    <aura:handler name="change" value="{!v.refresh}" action="{!c.applySortable}"/>
+    
+    <!--Spinner-->
+    <lightning:spinner aura:id="spinner" alternativeText="Loading" size="large" />
+
+    <!--Header-->
+    <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-left slds-p-around_small">
+        <div class="slds-col"><div class="slds-text-heading_large">{!v.title}</div></div>
+        <div><ui:inputDate aura:id="schedDate" label="" class="field" value="{!v.tomorrow}" displayDatePicker="true" format="MM/dd/yyyy" /></div>
+        <div><lightning:button label="Refresh" onclick="{!c.doInit}"/></div>
+        <div class="slds-col_bump-right"></div>
+    </div>
+
+    <!--Kanban-->
+    <div class="mainWrap slds-border_top">
+        <div class="slds-grid whitebg" aura:id="grid"> 
+            <!--Rows-->
+            <aura:iteration items="{!v.rows}" var="row">
+                <!--Columns-->    
+                <div class="slds-col whitebg slds-grid_align-left slds-border_left slds-border_right">
+                    <!--Truck Column Header-->
+                    <div class="slds-border_bottom slds-box_xx-small slds-align_absolute-center slds-text-title_caps whitebg">
+                        <a class="truckName" href="{!'/' + row.key.id}" target="_blank">{!row.key.name}</a>
+                    </div>    
+                    
+                    <!--Work Order rows - Unscheduled column is styled differently than all of the other columns-->
+                    <aura:if isTrue="{!row.key.name == 'Unscheduled'}">
+                        <!--Empty space holder-->
+                        <div class="unscheduled-emptySpace whitebg"></div> 
+                        <!--Cards-->
+                        <div class="slds-lane whitebg unscheduled-lane" style="height:100%;" id="{!row.key.id}" data-truckid="{!row.key.id}" data-truck="{!row.key.name}">
+                            <!--slds-lane defines the sortable section so you can't sort the Truck header and Empty space holder with WOs-->
+                            <aura:iteration items="{!row.value}" var="wo">
+                                <div class="slds-item slds-m-around_xxx-small" data-id="{!wo.Id}" data-truck="{!wo.Service_Resource__c}" data-truckid="{!wo.Service_Resource_lookup__c}">
+                                    <div class="{!'slds-tile unscheduled-tile slds-tile_board slds-text-body_small slds-border_bottom slds-border_top slds-border_right slds-border_left '+ wo.Work_Order_Type__c}">
+                                        <div class="slds-m-around_xxx-small slds-title slds-text-body_small slds-align_absolute-center">
+                                            <div class="slds-m-around_xxx-small">
+                                                <aura:if isTrue="{!wo.Work_Order_Type__c == 'card_blue'}">
+                                                    <a class="woNumber" href="{!'/' + wo.Id}" target="_blank">{!wo.WorkOrderNumber} Delivery/Install</a>                                                
+                                                </aura:if>
+                                                <aura:if isTrue="{!wo.Work_Order_Type__c == 'card_orange'}">
+                                                    <a class="woNumber" href="{!'/' + wo.Id}" target="_blank">{!wo.WorkOrderNumber} Service Call</a>                                                
+                                                </aura:if>
+                                                <aura:if isTrue="{!wo.Work_Order_Type__c == 'card_green'}">
+                                                    <a class="woNumber" href="{!'/' + wo.Id}" target="_blank">{!wo.WorkOrderNumber}{!' ' + wo.Work_Order_Sub_Type__c}</a>                                                
+                                                </aura:if>
+                                            </div>
+                                        </div>                                
+                                        <div class="slds-m-around_xxx-small slds-tile__detail slds-text-body_x-small">
+                                            <b>{!wo.Account.Name}</b>, {!wo.Owner.FirstName}{!' ' + wo.Owner.LastName}<br/>
+                                            {!wo.Street},&nbsp;<b>{!wo.City}</b>,&nbsp;{!wo.State}&nbsp;{!wo.PostalCode}<br/>
+                                            <b>{!wo.Special_Notes_Formula__c}</b><br/>
+                                            <aura:iteration items="{!wo.products}" var="p">
+                                                <b>({!p.value.Quantity})</b>&nbsp;{!p.value.PricebookEntry.Name}<br/> 
+                                            </aura:iteration>
+                                        </div>
+                                    </div>
+                                </div>
+                            </aura:iteration> 
+                        </div>                    
+                    </aura:if>
+                    
+                    <!--These are all of the other columns, not Unscheduled-->
+                    <aura:if isTrue="{!row.key.name != 'Unscheduled'}">
+                        <!--Empty space holder-->
+                        <div class="emptySpace whitebg"></div> 
+                        <!--Cards-->
+                        <div class="slds-lane whitebg" id="{!row.key.id}" data-truckid="{!row.key.id}" data-truck="{!row.key.name}">
+                            <!--slds-lane defines the sortable section so you can't sort the Truck header and Empty space holder with WOs-->
+                            <aura:iteration items="{!row.value}" var="wo">
+                                <div class="slds-item slds-m-around_xxx-small" data-id="{!wo.Id}" data-truck="{!wo.Service_Resource__c}" data-truckid="{!wo.Service_Resource_lookup__c}">
+                                    <div class="{!'slds-tile slds-tile_board slds-text-body_small slds-border_bottom slds-border_top slds-border_right slds-border_left '+ wo.Work_Order_Type__c}">
+                                        <div class="slds-m-around_xxx-small slds-title slds-text-body_small slds-align_absolute-center">
+                                            <div class="slds-m-around_xxx-small">
+                                                <aura:if isTrue="{!wo.Work_Order_Type__c == 'card_blue'}">
+                                                    <a class="woNumber" href="{!'/' + wo.Id}" target="_blank">{!wo.WorkOrderNumber} Delivery/Install</a>                                                
+                                                </aura:if>
+                                                <aura:if isTrue="{!wo.Work_Order_Type__c == 'card_orange'}">
+                                                    <a class="woNumber" href="{!'/' + wo.Id}" target="_blank">{!wo.WorkOrderNumber} Service Call</a>                                                
+                                                </aura:if>
+                                                <aura:if isTrue="{!wo.Work_Order_Type__c == 'card_green'}">
+                                                    <a class="woNumber" href="{!'/' + wo.Id}" target="_blank">{!wo.WorkOrderNumber}{!' ' + wo.Work_Order_Sub_Type__c}</a>                                                
+                                                </aura:if>
+                                            </div>
+                                        </div>                                
+                                        <div class="slds-m-around_xxx-small slds-tile__detail slds-text-body_x-small">
+                                            <b>{!wo.Account.Name}</b>, {!wo.Owner.FirstName}{!' ' + wo.Owner.LastName}<br/>
+                                            {!wo.Street},&nbsp;<b>{!wo.City}</b>,&nbsp;{!wo.State}&nbsp;{!wo.PostalCode}<br/>
+                                            <b>{!wo.Special_Notes_Formula__c}</b><br/>
+                                            <aura:iteration items="{!wo.products}" var="p">
+                                                <b>({!p.value.Quantity})</b>&nbsp;{!p.value.PricebookEntry.Name}<br/> 
+                                            </aura:iteration>
+                                        </div>
+                                    </div>
+                                </div>
+                            </aura:iteration> 
+                        </div>
+                    </aura:if>
+
+                </div>
+            </aura:iteration> 
+        </div>
+    </div>
+</aura:component>

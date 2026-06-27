@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Project_Color_Code__c</fullName>
+    <externalId>false</externalId>
+    <formula>IMAGE(
+CASE(Work_Order_Type__c,
+&quot;Delivery / Install&quot;, &quot;https://fsl.na115.visual.force.com/resource/1583423492000/IconCircleBlue?&quot;,
+&quot;Service Call&quot;, &quot;https://fsl.na115.visual.force.com/resource/1583420525000/IconCircleYellow?&quot;,
+&quot;Pick Up&quot;, &quot;https://fsl.na115.visual.force.com/resource/1583423206000/IconCircleGreen?&quot;,
+&quot;&quot;
+),&quot;Work Order Type&quot;,20,20)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Project Color Code</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

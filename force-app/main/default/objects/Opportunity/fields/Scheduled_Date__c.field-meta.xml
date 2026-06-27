@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Scheduled_Date__c</fullName>
+    <description>Used by Customer Service to indicate when the Work Order will be scheduled for once the Opportunity is closed.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Used by Customer Service to indicate when the Work Order will be scheduled for once the Opportunity is closed.</inlineHelpText>
+    <label>Delivery Date</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevailing_Wages__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Used by Customer Service to indicate whether this is a Prevailing Wages job. This value is carried over to the Work Order for view during scheduling.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Used by Customer Service to indicate whether this is a Prevailing Wages job. This value is carried over to the Work Order for view during scheduling.</inlineHelpText>
+    <label>Prevailing Wages</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

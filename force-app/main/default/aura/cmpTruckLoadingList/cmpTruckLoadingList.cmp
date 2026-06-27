@@ -1,0 +1,129 @@
+<aura:component implements="force:appHostable,force:hasRecordId,flexipage:availableForAllPageTypes" controller="TruckLoadingListController" access="global">
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:attribute name="recordId" type="String" />    
+    <aura:attribute name="truck" type="String" />
+    <aura:attribute name="tomorrow" type="Date" />
+    <aura:attribute name="title" type="String"/> 
+    <aura:attribute name="woitems" type="List"/>
+    <aura:attribute name="worders" type="List"/>
+    
+    <div class="divToPrint">
+    <!--Header-->
+    <lightning:card title="">
+        <header class="slds-media slds-media_center slds-has-flexi-truncate">
+          <div class="slds-media__figure">
+          	<span class="slds-icon_container slds-icon-standard-account" title=""></span>
+          </div>
+          <div class="slds-media__body">
+            <h2 class="slds-card__header-title">
+                <div class="slds-text-heading_large">{!v.title}</div>
+            </h2>
+          </div>
+          <div class="slds-no-flex">
+            <div class="slds-grid slds-gutters slds-grid_vertical-align-center">
+                <div class="slds-col slds-size_1-of-2">
+                    <ui:inputDate aura:id="schedDate" label="" class="field" value="{!v.tomorrow}" displayDatePicker="true" format="MM/dd/yyyy" />
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning:button label="Refresh" onclick="{!c.dateChange}"/>    
+                    <lightning:button label="Print" onclick="{!c.print}"/> 
+                </div>
+            </div>
+          </div>
+        </header>
+    </lightning:card>
+    <br/>
+    
+    <!--Begin Iterating Cards-->
+    <aura:iteration items="{!v.woitems}" var="wo">
+        <article class="slds-card slds-card_boundary">
+			<div class="slds-card__header slds-grid">     
+                <div class="slds-card__body slds-card__body_inner">
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-text-heading_large">Job {!wo.key.Kanban_Sort_Order__c} : Work Order {!wo.key.WorkOrderNumber}</div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                            <div class="slds-text-heading_medium">
+                                
+                                    <aura:if isTrue="{!wo.key.Work_Order_Type__c == 'Delivery / Install'}">
+                                        <span class="slds-avatar slds-avatar_small">
+                                        	<img src="{!$Resource.IconCircleBlue}"/>
+                                        </span>
+                                        {!' ' + wo.key.Work_Order_Type__c} for {!wo.key.Account.Name}
+                                    </aura:if>
+                                    <aura:if isTrue="{!wo.key.Work_Order_Type__c == 'Pick Up'}">
+                                        <span class="slds-avatar slds-avatar_small">
+                                        	<img src="{!$Resource.IconCircleGreen}"/>
+                                        </span>
+                                        {!' ' + wo.key.Work_Order_Sub_Type__c} for {!wo.key.Account.Name}
+                                    </aura:if>
+                                    <aura:if isTrue="{!wo.key.Work_Order_Type__c == 'Service Call'}">
+                                        <span class="slds-avatar slds-avatar_small">
+                                        	<img src="{!$Resource.IconCircleYellow}"/>
+                                        </span>
+                                        {!' ' + wo.key.Work_Order_Type__c} for {!wo.key.Account.Name}
+                                    </aura:if>
+                               
+                                <!--<aura:if isTrue="{!wo.key.Work_Order_Type__c == 'Delivery / Install'}">
+                                    {!' ' + wo.key.Work_Order_Type__c} for {!wo.key.Account.Name}
+                                </aura:if>
+                                <aura:if isTrue="{!wo.key.Work_Order_Type__c == 'Pick Up'}">
+                                    {!' ' + wo.key.Work_Order_Sub_Type__c} for {!wo.key.Account.Name}
+                                </aura:if>
+                                <aura:if isTrue="{!wo.key.Work_Order_Type__c == 'Service Call'}">
+                                    {!' ' + wo.key.Work_Order_Type__c} for {!wo.key.Account.Name}
+                                </aura:if>-->
+                            </div>
+                            <div class="slds-text-heading_small">{!wo.key.Street}{!' ' + wo.key.City}{!', ' + wo.key.State}{!' ' + wo.key.PostalCode}</div>
+                            <div class="slds-text-heading_small">{!wo.key.Contact.Name}{!' ' + wo.key.Contact_Phone__c}</div>
+                            <aura:if isTrue="{!wo.key.Delivery_Notes__c != ''}">
+                                <div class="slds-grid slds-gutters">
+                                    <div class="slds-col slds-size_2-of-2">
+                                        <div class="slds-text-body_regular">{!' ' + wo.key.Delivery_Notes__c}</div>
+                                    </div>
+                                </div>
+                            </aura:if>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_3-of-3">
+                            <table class="slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered slds-table_fixed-layout" role="grid">
+                              <thead>
+                                <tr class="slds-line-height_reset">
+                                  <th class="" scope="col" style="display:none;">
+                                    <div class="slds-truncate" title="Line Item Number">Line Item Number</div>
+                                  </th>
+                                  <th class="" scope="col">
+                                    <div class="slds-truncate" title="Product">Product</div>
+                                  </th>
+                                  <th class="" scope="col">
+                                    <div class="slds-truncate" title="Quantity">Quantity</div>
+                                  </th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                  <aura:iteration items="{!wo.value}" var="item">
+                                        <tr class="slds-hint-parent">
+                                          <th scope="row" style="display:none;">
+                                            <div class="slds-truncate" title="Line Item Number">{!item.LineItemNumber}</div>
+                                          </th>
+                                          <td role="gridcell">
+                                            <div class="slds-truncate" title="Product">{!item.PricebookEntry.Name}</div>
+                                          </td>
+                                          <td role="gridcell">
+                                            <div class="slds-truncate" title="Quantity">{!item.Quantity}</div>
+                                          </td>
+                                        </tr>
+                                    </aura:iteration> 
+                              </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>        
+    </aura:iteration>
+    </div>
+</aura:component>

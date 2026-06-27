@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <assignments>
+        <description>Assigns the error message for service appointments that can&apos;t be retrieved.</description>
+        <name>SetErrorGetServiceAppointmentFailed</name>
+        <label>Set Error Message</label>
+        <locationX>1634</locationX>
+        <locationY>242</locationY>
+        <assignmentItems>
+            <assignToReference>errorMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Get service appointment details failed</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Assigns an error message when the service appointment has an invalid status.</description>
+        <name>SetErrorInvalidSvcApptStatus</name>
+        <label>Set Error Message</label>
+        <locationX>1106</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>errorMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Service Appointment status is invalid for this transaction</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Assigns an error message when the service appointment’s status couldn’t be updated.</description>
+        <name>SetErrorMessageStatusUpdateFail</name>
+        <label>Set Error Message</label>
+        <locationX>842</locationX>
+        <locationY>674</locationY>
+        <assignmentItems>
+            <assignToReference>errorMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Update service appointment status failed</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Assigns an error message when the service appointment doesn’t exist.</description>
+        <name>SetErrorSvcApptDoesntExist</name>
+        <label>Set Error Message</label>
+        <locationX>1370</locationX>
+        <locationY>350</locationY>
+        <assignmentItems>
+            <assignToReference>errorMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Service Appointment does not exist</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Assigns an error message when the service appointment’s  status, scheduled start time, and scheduled end time failed to update.</description>
+        <name>SetSvcApptStsStartEndTimeUpdtError</name>
+        <label>Set Error Message</label>
+        <locationX>314</locationX>
+        <locationY>674</locationY>
+        <assignmentItems>
+            <assignToReference>errorMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Update SA status and scheduled end time failed</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <constants>
+        <description>Completed status for service appointment</description>
+        <name>Completed</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Completed</stringValue>
+        </value>
+    </constants>
+    <decisions>
+        <description>Verifies if the service appointment exists for the given service appointment ID.</description>
+        <name>DoesServiceAppointmentExist</name>
+        <label>Does Service Appointment Exist?</label>
+        <locationX>1040</locationX>
+        <locationY>242</locationY>
+        <defaultConnector>
+            <targetReference>SetErrorSvcApptDoesntExist</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No (Default)</defaultConnectorLabel>
+        <rules>
+            <name>ServiceAppointmentExists</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>currentServiceAppointment</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>IsSvcApptStatusValid</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether the field is pinned or not. This placeholder decision block must be updated for your use case. After installing the Field Service managed package and enabling the feature, you must add the pinned field manually to the fields retrieved from the service appointment.</description>
+        <name>IsPinned</name>
+        <label>Is Pinned?</label>
+        <locationX>314</locationX>
+        <locationY>458</locationY>
+        <defaultConnector>
+            <targetReference>UpdateServiceAppointmentStatus</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Yes (Default)</defaultConnectorLabel>
+        <rules>
+            <name>NotPinned</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>recordId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdtSvcApptStsSchdStartEndTm</targetReference>
+            </connector>
+            <label>No</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Validates that the current service appointment status is valid for exit geofence.</description>
+        <name>IsSvcApptStatusValid</name>
+        <label>Is Service Appointment Status Valid?</label>
+        <locationX>710</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>SetErrorInvalidSvcApptStatus</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No (Default)</defaultConnectorLabel>
+        <rules>
+            <name>HasValidServiceAppointmentStatus</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>currentServiceAppointment.StatusCategory</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>currentServiceAppointment.StatusCategory</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Canceled</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>currentServiceAppointment.StatusCategory</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>Completed</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>IsPinned</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>Geolocation Based Actions Geofence Exit service appointment status , scheduled end time update</description>
+    <interviewLabel>Geolocation Based Actions Geofence Exit {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Geolocation Based Actions Geofence Exit</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>FieldServiceMobile</processType>
+    <recordLookups>
+        <description>Gets the service appointment field values based on service appointment ID. You must add the pinned field manually to the fields retrieved from the service appointment.</description>
+        <name>GetServiceAppointment</name>
+        <label>Get Service Appointment</label>
+        <locationX>1040</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>DoesServiceAppointmentExist</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>SetErrorGetServiceAppointmentFailed</targetReference>
+        </faultConnector>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <object>ServiceAppointment</object>
+        <outputReference>currentServiceAppointment</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Status</queriedFields>
+        <queriedFields>StatusCategory</queriedFields>
+        <queriedFields>SchedEndTime</queriedFields>
+        <queriedFields>SchedStartTime</queriedFields>
+        <queriedFields>AppointmentNumber</queriedFields>
+    </recordLookups>
+    <recordUpdates>
+        <description>Updates the service appointment status to In Progress.</description>
+        <name>UpdateServiceAppointmentStatus</name>
+        <label>Update Service Appointment Status</label>
+        <locationX>578</locationX>
+        <locationY>566</locationY>
+        <faultConnector>
+            <targetReference>SetErrorMessageStatusUpdateFail</targetReference>
+        </faultConnector>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <elementReference>Completed</elementReference>
+            </value>
+        </inputAssignments>
+        <object>ServiceAppointment</object>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Updates the service appointment’s scheduled start and end times, and updates the status.</description>
+        <name>UpdtSvcApptStsSchdStartEndTm</name>
+        <label>Update Service Appointment Status and Scheduled Timeframe</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
+        <faultConnector>
+            <targetReference>SetSvcApptStsStartEndTimeUpdtError</targetReference>
+        </faultConnector>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>SchedEndTime</field>
+            <value>
+                <elementReference>$Flow.InterviewStartTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <elementReference>Completed</elementReference>
+            </value>
+        </inputAssignments>
+        <object>ServiceAppointment</object>
+    </recordUpdates>
+    <start>
+        <locationX>914</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>GetServiceAppointment</targetReference>
+        </connector>
+    </start>
+    <status>Obsolete</status>
+    <variables>
+        <description>Stores the service appointment record value.</description>
+        <name>currentServiceAppointment</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ServiceAppointment</objectType>
+    </variables>
+    <variables>
+        <description>Stores error message triggered by this flow.</description>
+        <name>errorMessage</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <value>
+            <stringValue></stringValue>
+        </value>
+    </variables>
+    <variables>
+        <description>Stores service appointment ID sent from the platform alert of geolocation-based actions.</description>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

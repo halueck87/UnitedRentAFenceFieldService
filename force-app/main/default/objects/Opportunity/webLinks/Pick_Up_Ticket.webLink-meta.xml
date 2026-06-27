@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pick_Up_Ticket</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Pick Up Ticket</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/15.0/connection.js&quot;)}
+{!REQUIRESCRIPT(&quot;/soap/ajax/15.0/apex.js&quot;)}
+
+ sforce.connection.sessionId = &quot;{!$Api.Session_ID}&quot;;
+
+
+var oppId = &apos;{!Opportunity.Id}&apos;;
+
+ var result = sforce.apex.execute(&quot;Global_OpportunityTicketsAttachmentSaver&quot;, &quot;saveAsAttachment&quot;, {opportunityId:oppId, pageToGo:&apos;pickUp&apos;});
+
+window.open(&apos;/apex/OpportunityPickUpPDF?scontrolCaching=1&amp;id=&apos; + oppId);</url>
+</WebLink>

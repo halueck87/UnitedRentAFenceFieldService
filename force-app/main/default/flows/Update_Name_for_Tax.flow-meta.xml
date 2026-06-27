@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <formulas>
+        <name>Name</name>
+        <dataType>String</dataType>
+        <expression>IF(
+ISBLANK({!$Record.City__c})=TRUE, 
+TEXT({!$Record.State__c})&amp;&quot; - &quot;&amp;TEXT({!$Record.Tax_Percent__c}), 
+{!$Record.City__c}&amp;&quot;, &quot;&amp;TEXT({!$Record.State__c})&amp;&quot; - &quot;&amp;TEXT({!$Record.Tax_Percent__c}))</expression>
+    </formulas>
+    <interviewLabel>Update Name for Tax {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update Name for Tax</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Tax_Template</name>
+        <label>Update Tax Template</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Tax_Template</targetReference>
+        </connector>
+        <object>Tax__c</object>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

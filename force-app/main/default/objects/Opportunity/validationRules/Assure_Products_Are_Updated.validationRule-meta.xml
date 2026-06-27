@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Assure_Products_Are_Updated</fullName>
+    <active>true</active>
+    <errorConditionFormula>(ISPICKVAL(StageName, &quot;Delivery Complete&quot;)  || ISPICKVAL(StageName, &quot;Service Call Complete&quot;)) &amp;&amp; (Delivery_In_Progress__c = True)</errorConditionFormula>
+    <errorMessage>Please assure all Product quantities have been updated for &quot;Actual&quot; and that &quot;Delivery In Progress&quot; checkbox is not selected.</errorMessage>
+</ValidationRule>

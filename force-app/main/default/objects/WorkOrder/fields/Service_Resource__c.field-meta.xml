@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Resource__c</fullName>
+    <externalId>false</externalId>
+    <label>Service Resource</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Unscheduled</fullName>
+                <default>true</default>
+                <label>Unscheduled</label>
+            </value>
+            <value>
+                <fullName>Truck 1</fullName>
+                <default>false</default>
+                <label>Truck 1</label>
+            </value>
+            <value>
+                <fullName>Truck 2</fullName>
+                <default>false</default>
+                <label>Truck 2</label>
+            </value>
+            <value>
+                <fullName>Truck 3</fullName>
+                <default>false</default>
+                <label>Truck 3</label>
+            </value>
+            <value>
+                <fullName>Truck 4</fullName>
+                <default>false</default>
+                <label>Truck 4</label>
+            </value>
+            <value>
+                <fullName>Truck 5</fullName>
+                <default>false</default>
+                <label>Truck 5</label>
+            </value>
+            <value>
+                <fullName>Truck 6</fullName>
+                <default>false</default>
+                <label>Truck 6</label>
+            </value>
+            <value>
+                <fullName>Truck 7</fullName>
+                <default>false</default>
+                <label>Truck 7</label>
+            </value>
+            <value>
+                <fullName>Truck 8</fullName>
+                <default>false</default>
+                <label>Truck 8</label>
+            </value>
+            <value>
+                <fullName>Truck 9</fullName>
+                <default>false</default>
+                <label>Truck 9</label>
+            </value>
+            <value>
+                <fullName>Truck 10</fullName>
+                <default>false</default>
+                <label>Truck 10</label>
+            </value>
+            <value>
+                <fullName>Truck 11</fullName>
+                <default>false</default>
+                <label>Truck 11</label>
+            </value>
+            <value>
+                <fullName>Truck 12</fullName>
+                <default>false</default>
+                <label>Truck 12</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

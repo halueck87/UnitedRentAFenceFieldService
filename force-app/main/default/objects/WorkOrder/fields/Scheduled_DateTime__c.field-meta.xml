@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Scheduled_DateTime__c</fullName>
+    <description>Reflects the Scheduled Date and Hour based on Kanban Sort Order to be used for Service Appointment.</description>
+    <externalId>false</externalId>
+    <formula>StartDate + ( Kanban_Sort_Order__c /24)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Reflects the Scheduled Date and Hour based on Kanban Sort Order to be used for Service Appointment.</inlineHelpText>
+    <label>Scheduled DateTime</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>DateTime</type>
+</CustomField>

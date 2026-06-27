@@ -1,0 +1,177 @@
+<aura:component controller="CSKanbanController" implements="force:appHostable,flexipage:availableForAllPageTypes" access="global">
+	<!--Internal Attributes-->
+    <aura:attribute name="columns" type="List"/>
+    <aura:attribute name="rows" type="List"/>
+    <aura:attribute name="products" type="List"/>
+    <aura:attribute name="today" type="Date" default=""/>
+    <aura:attribute name="title" type="String" default=""/>
+    <aura:attribute name="refresh" type="Boolean" default="false"/>
+    <aura:attribute name="counter" type="Integer" default="0"/>
+	<aura:attribute name="setIntervalId" type="Integer"/>
+    <aura:attribute name="minutes" type="Integer" default="5" />
+    
+    <!--Handlers-->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler event="aura:locationChange" action="{!c.handleDestroy}"/>
+    
+    <!--Spinner-->
+    <lightning:spinner aura:id="spinner" alternativeText="Loading" size="large" />
+    
+    <!--Header-->
+    <lightning:card title="{!v.title}">
+        <header class="slds-media slds-media_center slds-has-flexi-truncate">
+          <!--<div class="slds-media__body">
+            	<h2 class="slds-card__header-title">
+                	<div class="slds-text-heading_large">{!v.title}</div>
+            	</h2>
+          </div>-->
+        </header>
+        <lightning:layout>
+            <lightning:layoutItem padding="around-small">
+                <ui:inputDate aura:id="schedDate" label="" class="field" value="{!v.today}" displayDatePicker="true" format="MM/dd/yyyy" />
+            </lightning:layoutItem>
+            <lightning:layoutItem padding="around-small">
+                <lightning:button label="Refresh" onclick="{!c.handleRefresh}"/>
+            </lightning:layoutItem>
+            <lightning:layoutItem padding="around-small">
+                <lightning:input type="toggle" label="Auto-Refresh" aura:id="autorefresh" name="autorefresh" 
+                                 checked="true" messageToggleInactive="" messageToggleActive="" 
+                                 onchange="{!c.handleToggle}" />
+            </lightning:layoutItem>
+            <lightning:layoutItem padding="around-small" size="2">
+                <lightning:input type="number" aura:id="minInput" name="minInput" variant="label-inline" label="Min:" value="{!v.minutes}" max="60" min="1" maxlength="2" />
+            </lightning:layoutItem>
+            <lightning:layoutItem padding="around-small">
+            	<lightning:button label="Set Interval" onclick="{!c.setInterval}"/>
+            </lightning:layoutItem>
+        </lightning:layout>
+    </lightning:card>
+    <br/>
+    
+    <!--Kanban-->
+    <div class="mainWrap">
+        <div class="slds-grid" style="height:100%;" aura:id="grid"> 
+            
+            <!--Kanban Columns-->
+            <aura:iteration items="{!v.columns}" var="col">
+                
+                <div class="slds-col slds-grid_align-left slds-border_left slds-border_right bold-border">
+                
+                    <!--Date header-->
+                    <div class="slds-border_bottom slds-box_xx-small slds-align_absolute-center slds-text-title_caps slds-text-title_bold graybg"> 
+                        <ui:outputText value="{!col.name}">{!col.name}</ui:outputText>
+                    </div>
+                
+                	<!--Work Order section-->
+                    <table class="slds-table slds-table_bordered slds-table_col-bordered slds-no-row-hover" style="height:100%">
+                        <thead>
+                            <tr class="slds-text-title_caps">
+                                <th scope="col">
+                                    <div class="slds-truncate slds-align_absolute-center" title="Delivery/Install">Delivery / Install</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate slds-align_absolute-center" title="Service Call">Service Call</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate slds-align_absolute-center" title="Pick Up">Pick Up</div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="wocol">
+                                    
+                                    <!--Empty space holder-->
+                    				<div class="emptySpace whitebg"></div>
+                                    
+                                	<aura:iteration items="{!col.workorders}" var="wo">
+                                        <aura:if isTrue="{!wo.Work_Order_Type__c == 'card_blue'}">
+                                            <div class="{!wo.Work_Order_Type__c}">
+                                                <div class="slds-tile slds-tile_board slds-text-body_small slds-border_bottom slds-border_top slds-border_right slds-border_left">
+                                                    <div class="slds-m-around_xxx-small slds-title slds-text-body_small slds-align_absolute-center">
+                                                        <div class="slds-m-around_xxx-small">
+                                                            <a class="woNumber" href="{!'/' + wo.Id}" target="_blank">{!wo.WorkOrderNumber} Delivery/Install</a>                                                
+                                                        </div>
+                                                    </div>                                
+                                                    <div class="slds-m-around_xxx-small slds-tile__detail slds-text-body_x-small">
+                                                        <b>{!wo.Account.Name}</b>, {!wo.Owner.FirstName}{!' ' + wo.Owner.LastName}<br/>
+                                                        {!wo.Contact.Name}{!' ' + wo.Contact_Phone__c}<br/>
+                                                        {!wo.Street}, {!' ' + wo.City}{!', ' + wo.State}{!' ' + wo.PostalCode}<br/>
+                                                        <b>{!wo.Special_Notes_Formula__c}</b><br/>
+                                                        <aura:iteration items="{!wo.products}" var="p">
+                                                            {!'('+p.value.Quantity}{!') '+p.value.PricebookEntry.Name} <br/>
+                                                        </aura:iteration>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </aura:if>
+                                    </aura:iteration>
+                                </td>
+                                <td class="wocol">
+                                    
+                                    <!--Empty space holder-->
+                    				<div class="emptySpace whitebg"></div>
+                                    
+                                    <aura:iteration items="{!col.workorders}" var="wo">
+                                        <aura:if isTrue="{!wo.Work_Order_Type__c == 'card_orange'}">
+                                            <div class="{!wo.Work_Order_Type__c}">
+                                                <div class="slds-tile slds-tile_board slds-text-body_small slds-border_bottom slds-border_top slds-border_right slds-border_left">
+                                                    <div class="slds-m-around_xxx-small slds-title slds-text-body_small slds-align_absolute-center">
+                                                        <div class="slds-m-around_xxx-small">
+                                                            <a class="woNumber" href="{!'/' + wo.Id}" target="_blank">{!wo.WorkOrderNumber} Service Call</a>                                                
+                                                        </div>
+                                                    </div>                                
+                                                    <div class="slds-m-around_xxx-small slds-tile__detail slds-text-body_x-small">
+                                                        <b>{!wo.Account.Name}</b><br/>
+                                                        {!wo.Owner.FirstName}{!' ' + wo.Owner.LastName}<br/>
+                                                        {!wo.Contact.Name}{!' ' + wo.Contact_Phone__c}<br/>
+                                                        {!wo.Street}<br/>
+                                                        {!' ' + wo.City}{!', ' + wo.State}{!' ' + wo.PostalCode}<br/>
+                                                        <b>{!wo.Special_Notes_Formula__c}</b><br/>
+                                                        <aura:iteration items="{!wo.products}" var="p">
+                                                            {!'('+p.value.Quantity}{!') '+p.value.PricebookEntry.Name}<br/>
+                                                        </aura:iteration>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </aura:if>
+                                    </aura:iteration>
+                                </td>
+                                <td class="wocol">
+                                    
+                                    <!--Empty space holder-->
+                    				<div class="emptySpace whitebg"></div>
+                                    
+                                    <aura:iteration items="{!col.workorders}" var="wo">
+                                        <aura:if isTrue="{!wo.Work_Order_Type__c == 'card_green'}">
+                                            <div class="{!wo.Work_Order_Type__c}">
+                                                <div class="slds-tile slds-tile_board slds-text-body_small slds-border_bottom slds-border_top slds-border_right slds-border_left">
+                                                    <div class="slds-m-around_xxx-small slds-title slds-text-body_small slds-align_absolute-center">
+                                                        <div class="slds-m-around_xxx-small">
+                                                            <a class="woNumber" href="{!'/' + wo.Id}" target="_blank">{!wo.WorkOrderNumber}{!' ' + wo.Work_Order_Sub_Type__c}</a>                                                
+                                                        </div>
+                                                    </div>                                
+                                                    <div class="slds-m-around_xxx-small slds-tile__detail slds-text-body_x-small">
+                                                        <b>{!wo.Account.Name}</b><br/>
+                                                        {!wo.Owner.FirstName}{!' ' + wo.Owner.LastName}<br/>
+                                                        {!wo.Contact.Name}{!' ' + wo.Contact_Phone__c}<br/>
+                                                        {!wo.Street}<br/>
+                                                        {!' ' + wo.City}{!', ' + wo.State}{!' ' + wo.PostalCode}<br/>
+                                                        <b>{!wo.Special_Notes_Formula__c}</b><br/>
+                                                        <aura:iteration items="{!wo.products}" var="p">
+                                                            {!'('+p.value.Quantity}{!') '+p.value.PricebookEntry.Name}<br/>
+                                                        </aura:iteration>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </aura:if>
+                                    </aura:iteration>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </aura:iteration>
+        </div>
+    </div>
+</aura:component>

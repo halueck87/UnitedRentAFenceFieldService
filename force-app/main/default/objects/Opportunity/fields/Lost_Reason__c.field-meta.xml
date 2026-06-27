@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lost_Reason__c</fullName>
+    <description>For Pre-Sale</description>
+    <externalId>false</externalId>
+    <label>Lost Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>StageName</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Bid Not Awarded</fullName>
+                <default>false</default>
+                <label>Bid Not Awarded</label>
+            </value>
+            <value>
+                <fullName>Lost to Competitor</fullName>
+                <default>false</default>
+                <label>Lost to Competitor</label>
+            </value>
+            <value>
+                <fullName>No Longer Needed</fullName>
+                <default>false</default>
+                <label>No Longer Needed</label>
+            </value>
+            <value>
+                <fullName>Non-responsive</fullName>
+                <default>false</default>
+                <label>Non-responsive</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Closed: Lost</controllingFieldValue>
+            <valueName>Bid Not Awarded</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed: Lost</controllingFieldValue>
+            <valueName>Lost to Competitor</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed: Lost</controllingFieldValue>
+            <valueName>No Longer Needed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed: Lost</controllingFieldValue>
+            <valueName>Non-responsive</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed: Lost</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

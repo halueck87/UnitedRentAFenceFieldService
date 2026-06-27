@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <formulas>
+        <name>ContractEndDate</name>
+        <dataType>Date</dataType>
+        <expression>CASE(
+  {!$Record.Rental_Period__c},
+
+  &quot;Up to 1 day&quot;, {!$Record.Install_Date__c} + 1,
+  &quot;Up to 2 days&quot;, {!$Record.Install_Date__c} + 2,
+  &quot;Up to 3 days&quot;, {!$Record.Install_Date__c} + 3,
+  &quot;Up to 4 days&quot;, {!$Record.Install_Date__c} + 4,
+  &quot;Up to 5 days&quot;, {!$Record.Install_Date__c} + 5,
+  &quot;Up to 6 days&quot;, {!$Record.Install_Date__c} + 6,
+  &quot;Up to 1 Week&quot;, {!$Record.Install_Date__c} + 7,
+  &quot;Up to 2 Weeks&quot;, {!$Record.Install_Date__c} + 14,
+  &quot;Up to 3 Weeks&quot;, {!$Record.Install_Date__c} + 21,
+  &quot;Less Than One Month&quot;, {!$Record.Install_Date__c} + 29,
+
+  &quot;Up to 1 Month&quot;, ADDMONTHS({!$Record.Install_Date__c}, 1),
+  &quot;Up to 2 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 2),
+  &quot;Up to 3 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 3),
+  &quot;Up to 4 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 4),
+  &quot;Up to 5 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 5),
+  &quot;Up to 6 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 6),
+  &quot;Up to 7 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 7),
+  &quot;Up to 8 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 8),
+  &quot;Up to 9 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 9),
+  &quot;Up to 10 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 10),
+  &quot;Up to 11 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 11),
+  &quot;Up to 12 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 12),
+  &quot;Up to 13 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 13),
+  &quot;Up to 14 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 14),
+  &quot;Up to 15 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 15),
+  &quot;Up to 16 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 16),
+  &quot;Up to 17 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 17),
+  &quot;Up to 18 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 18),
+  &quot;Up to 19 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 19),
+  &quot;Up to 20 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 20),
+  &quot;Up to 21 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 21),
+  &quot;Up to 22 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 22),
+  &quot;Up to 23 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 23),
+  &quot;Up to 24 Months&quot;, ADDMONTHS({!$Record.Install_Date__c}, 24),
+
+  NULL
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Date to send out automated email</description>
+        <name>EmailSendDate</name>
+        <dataType>Date</dataType>
+        <expression>{!ContractEndDate} - 14</expression>
+    </formulas>
+    <interviewLabel>Opportunity: Update Contract End Date {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Opportunity: Update Contract End Date</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_End_Date</name>
+        <label>Update End Date</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <inputAssignments>
+            <field>Automated_Email_Send_Date__c</field>
+            <value>
+                <elementReference>EmailSendDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Contract_Expiration_Date__c</field>
+            <value>
+                <elementReference>ContractEndDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_End_Date</targetReference>
+        </connector>
+        <filters>
+            <field>Rental_Period__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Rental_Period__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

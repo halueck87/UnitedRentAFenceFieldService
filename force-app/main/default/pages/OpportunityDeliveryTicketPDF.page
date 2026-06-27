@@ -1,0 +1,192 @@
+<apex:page standardController="Opportunity" renderAs="PDF" extensions="OpportunityDeliveryTicketPDFController">
+    
+    <!-- HEADER SECTION HEADER SECTION HEADER SECTION HEADER SECTION HEADER SECTION HEADER SECTION HEADER SECTION HEADER SECTION -->
+    <div class='headerSection'>
+        <table style="width:100%">
+            <tr>
+                <td>                   
+                    <apex:image url="{!$Resource.URAF_LOGO_PNG}"  width="150" height="150"/>                    
+                </td>
+                <td>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    Delivery Date: {!IF(selectedOpportunity.Install_Date__c != null, TEXT(MONTH(selectedOpportunity.Install_Date__c)) + "/" + TEXT(DAY(selectedOpportunity.Install_Date__c)) + "/" + TEXT(YEAR(selectedOpportunity.Install_Date__c)),"")}
+                </td>
+                <td>
+                    <div>
+                        1500 W. Fullerton Ave<br/>
+                        Addison, IL 60101<br/>
+                        Ph. (630) 543-7990<br/>
+                        Fax (630) 543-7992<br/>
+                        ___________ Confirmed
+                    </div>
+                </td>
+            </tr>   
+        </table>
+    </div>
+    
+    <!-- SUMMARY SECTION SUMMARY SECTION SUMMARY SECTION SUMMARY SECTION SUMMARY SECTION SUMMARY SECTION SUMMARY SECTION SUMMARY SECTION -->
+    <h1 style=" text-align: center;">
+        DELIVERY TICKET
+    </h1>
+    <div id='summarySection'>
+        <table style="width:100%; border-spacing:5px;">
+            <tr>
+                
+                <td>Order Taken By:</td>
+                <td>{!selectedOpportunity.Owner.Name}</td>
+                <td>Job Site Address:</td>
+                <td>{!selectedOpportunity.Install_Street_Line_1__c + ' ' + selectedOpportunity.Install_Street_Line_2__c  + 
+                    ' ' + selectedOpportunity.Install_City__c + ' ' + selectedOpportunity.Install_Zip__c}
+                </td>
+            </tr>
+            <tr>
+                <td>Contact Person:</td>
+                <td>{!selectedOpportunity.Key_Contact__r.Name}</td>
+                <td>Cross Street:</td>
+                <td>{!selectedOpportunity.Cross_street__c}</td> 
+            </tr>
+            <tr>
+                <td>Phone:</td>
+                <td>{!selectedOpportunity.Key_Contact__r.Phone}</td>
+                <td>Point of Interest:</td>
+                <td>{!selectedOpportunity.Point_of_Interest__c}</td>
+            </tr>
+            <tr>
+                <td>Dig Clear Date:</td>
+                <td>{!IF(digDate != null, TEXT(MONTH(digDate)) + "/" + TEXT(DAY(digDate)) + "/" + TEXT(YEAR(digDate)),"")}</td>
+                <td>Dig Clear Time:</td>
+                <td>{!digDateTime}</td>
+            </tr>
+        </table>
+    </div>
+    
+    <br/>
+    
+    <!-- LINE ITEM SECTION  LINE ITEM SECTION  LINE ITEM SECTION  LINE ITEM SECTION  LINE ITEM SECTION  LINE ITEM SECTION  LINE ITEM SECTION -->
+    <div id='lineItemSection'>
+        <table style="width:100%;border-collapse: collapse;border: 1px solid black;border-spacing:5px;">
+            <th style="text-align:center;border: 1px solid black;">Quantity</th>
+            <th style="text-align:center;border: 1px solid black;">Actual</th>
+            <th style="text-align:center;border: 1px solid black;">Product Name</th>
+            <th style="text-align:center;border: 1px solid black;">UOM</th>
+            <apex:repeat value="{!oppLineItems}" var="lineItem">
+                <tr>
+                    <td style="border: 1px solid black;">
+                        {!FLOOR(lineItem.Quantity)}
+                        {!lineItem.Measurement__c}
+                        {!IF(AND(lineItem.Unit_Conversion_Order__c != null, lineItem.Unit_Conversion_Order__c != 0), " (" & TEXT(lineItem.Unit_Conversion_Order__c) & " Units) ", "")}
+                    </td>
+                    <td style="border: 1px solid black;"></td>
+                    <td style="border: 1px solid black;">{!lineItem.Product2.Name}</td>
+                    <td style="border: 1px solid black;"></td>
+                </tr>
+            </apex:repeat>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </table>
+    </div>
+    
+    <br/>
+    
+    <div style="width:100%; border-spacing:5px;font-weight: bold;"> 
+        Notes:&nbsp;{!selectedOpportunity.Delivery_Notes__c}
+    </div>
+    
+    <br/>
+    
+   <!-- SIGNATURE SECTION  SIGNATURE SECTION  SIGNATURE SECTION  SIGNATURE SECTION  SIGNATURE SECTION  SIGNATURE SECTION  SIGNATURE SECTION -->
+    <div id='signatureSection'>
+        <table style="width:100%;border-spacing:5px;">
+            <tr>
+                <td>Customer Signature:&nbsp;_______________________________________________</td>
+                <td>Date: _______</td>                            
+            </tr>
+            <tr>
+                <td>Employees Signature:&nbsp;______________________________________________</td>
+                <td>Date: _______</td>
+            </tr>
+        </table>
+    </div>
+    
+    
+    <!-- FOOTER SECTION FOOTER SECTION FOOTER SECTION FOOTER SECTION FOOTER SECTION FOOTER SECTION FOOTER SECTION FOOTER SECTION FOOTER SECTION FOOTER SECTION -->
+    <div id='footerSection' style="font-size:8pt;">
+        <table style="width:100%; border-spacing:5px;">
+            <tr>
+                <td>Truck#:</td>
+                <td>_______</td>
+                
+                <td>Driver:</td>
+                <td>_______</td>                    
+            </tr>
+            <tr>
+                <td>Job Start Time:</td>
+                <td>_______</td>
+                
+                <td>Job End Time:</td>
+                <td>_______</td>
+            </tr>
+            <tr>
+                <td >Driving Time:</td>
+                <td >_______</td>
+                
+                <td >Lunch on-site:</td>
+                <td>Y&nbsp;&nbsp;|&nbsp;&nbsp;N</td>
+            </tr>
+            
+            <tr>
+                <td>
+                    How many signs on fence? 
+                </td>
+                <td>
+                    REPLACE
+                </td>
+            </tr>
+            
+        </table>
+    </div>
+    
+    <br/> 
+    
+     
+    
+    <br/>
+    
+    <!-- END SECTION END SECTION END SECTION END SECTION END SECTION END SECTION END SECTION END SECTION END SECTION END SECTION -->
+    <div id='endSection' style="font-size:8pt;">
+        <table style="width:100%; border-spacing:5px;">
+            <tr>
+                <td>INVOICE</td>
+                <td>PO</td>
+                <td>CHECK ON SITE</td>
+                <td>CREDIT CARD</td>
+            </tr>
+            <tr>
+                <td></td>
+            </tr> <!--space -->
+            <tr>
+                <td></td>
+            </tr> <!--space -->
+            <tr>
+                <td>Kitty Hawk#:</td>
+                <td>_______</td>
+                <td>Compression#:</td>
+                <td>_______</td>
+            </tr>
+            <tr>
+                <td>Trencher#:</td>
+                <td>_______</td>
+                <td>Rock Drill#:</td>
+                <td>_______</td>
+            </tr>
+        </table>
+    </div>
+    
+</apex:page>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Kanban_Sort_Order__c</fullName>
+    <description>Indicates the order in which this WO displayed within a certain column on the Kanban board.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Indicates the order in which this WO displayed within a certain column on the Kanban board.</inlineHelpText>
+    <label>Kanban Sort Order</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

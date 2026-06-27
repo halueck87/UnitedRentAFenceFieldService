@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Schdl_Date_Required_for_Delivery_Schdld</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISPICKVAL ( StageName, &quot;Delivery Scheduled&quot;), ISBLANK(Scheduled_Date__c))</errorConditionFormula>
+    <errorDisplayField>Scheduled_Date__c</errorDisplayField>
+    <errorMessage>A Scheduled Date is Required before you can move this opportunity to the Delivery Scheduled stage.</errorMessage>
+</ValidationRule>
